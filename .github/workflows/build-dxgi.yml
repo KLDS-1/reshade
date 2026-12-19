@@ -8,11 +8,13 @@ jobs:
     runs-on: windows-latest
 
     steps:
-    - name: Checkout ReShade v6.9.0
+    - name: Checkout ReShade 6.9.0
       uses: actions/checkout@v4
       with:
-        ref: v6.9.0
-        submodules: recursive
+        ref: 6.9.0              # 尝试不带 v 的标签名
+        fetch-depth: 0          # 关键：拉取完整历史和所有标签
+        fetch-tags: true        # 关键：显式拉取标签
+        submodules: recursive   # ReShade 构建需要子模块
 
     - name: Setup MSBuild
       uses: microsoft/setup-msbuild@v2
