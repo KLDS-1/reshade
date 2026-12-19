@@ -1,4 +1,4 @@
-name: Build ReShade dxgi x64
+name: Build ReShade dxgi 64-bit
 
 on:
   workflow_dispatch:
@@ -11,9 +11,9 @@ jobs:
     - name: Checkout ReShade main
       uses: actions/checkout@v4
       with:
-        ref: main                  # 改用 main 分支，不依赖不存在的 tag
-        fetch-depth: 0             # 关键：拉取完整历史和所有标签
-        submodules: recursive      # 必须拉取子模块
+        ref: main
+        fetch-depth: 0
+        submodules: recursive
 
     - name: Set up Python
       uses: actions/setup-python@v5
@@ -23,8 +23,8 @@ jobs:
     - name: Setup MSBuild
       uses: microsoft/setup-msbuild@v2
 
-    - name: Build x64 Release
-      run: msbuild ReShade.sln /m /p:Configuration=Release /p:Platform=x64
+    - name: Build ReShade (64-bit)
+      run: msbuild ReShade.sln /m /p:Configuration=Release /p:Platform=64-bit
 
     - name: List output
       run: dir bin\x64\Release
@@ -32,6 +32,6 @@ jobs:
     - name: Upload DLL
       uses: actions/upload-artifact@v4
       with:
-        name: reshade-x64-dll
+        name: reshade-64bit-dll
         path: bin/x64/Release/ReShade64.dll
         if-no-files-found: error
