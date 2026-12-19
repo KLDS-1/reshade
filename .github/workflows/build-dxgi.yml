@@ -1,0 +1,31 @@
+name: Build ReShade dxgi x64
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout ReShade v6.9.0
+      uses: actions/checkout@v4
+      with:
+        ref: v6.9.0
+        submodules: recursive
+
+    - name: Setup MSBuild
+      uses: microsoft/setup-msbuild@v2
+
+    - name: Build x64 Release
+      run: msbuild ReShade.sln /m /p:Configuration=Release /p:Platform=x64
+
+    - name: List output
+      run: dir bin\x64\Release
+
+    - name: Upload DLL
+      uses: actions/upload-artifact@v4
+      with:
+        name: reshade-x64-dll
+        path: bin/x64/Release/*.dll
+        if-no-files-found: error
