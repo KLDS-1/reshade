@@ -8,13 +8,17 @@ jobs:
     runs-on: windows-latest
 
     steps:
-    - name: Checkout ReShade 6.9.0
+    - name: Checkout ReShade main
       uses: actions/checkout@v4
       with:
-        ref: 6.9.0              # 尝试不带 v 的标签名
-        fetch-depth: 0          # 关键：拉取完整历史和所有标签
-        fetch-tags: true        # 关键：显式拉取标签
-        submodules: recursive   # ReShade 构建需要子模块
+        ref: main                  # 改用 main 分支，不依赖不存在的 tag
+        fetch-depth: 0             # 关键：拉取完整历史和所有标签
+        submodules: recursive      # 必须拉取子模块
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.x'
 
     - name: Setup MSBuild
       uses: microsoft/setup-msbuild@v2
@@ -29,5 +33,5 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: reshade-x64-dll
-        path: bin/x64/Release/*.dll
+        path: bin/x64/Release/ReShade64.dll
         if-no-files-found: error
